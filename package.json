@@ -2,10 +2,14 @@
   "name": "Arknights",
   "private": true,
   "version": "0.0.0",
+  "description": "明日方舟卫戍协议模拟器",
+  "author": "ttnotbad",
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build-electron": "node scripts/build-electron.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "check:engine": "vite build --ssr scripts/check-engine.ts --outDir tmp-ssr && node tmp-ssr/check-engine.js",
@@ -28,9 +32,33 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.1",
     "oxlint": "^1.98.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.1.2",
     "vite": "^8.4.5"
+  },
+  "build": {
+    "appId": "com.ttnotbad.arknightssimulator",
+    "productName": "ArknightsSimulator",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.ico",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "portable"
+      ],
+      "artifactName": "ArknightsSimulator.exe"
+    }
   }
 }

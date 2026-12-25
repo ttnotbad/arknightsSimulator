@@ -17,6 +17,14 @@ pnpm install
 pnpm dev
 ```
 
+打包 Windows 可执行文件：
+
+```bash
+pnpm build-electron
+```
+
+生成的文件在 `release/ArknightsSimulator.exe`。
+
 ## 数据补充
 
 当前内置规程·序列 I 的盟约表，以及该赛季完整干员名单与头像。干员数据在 `src/data/operators.ts`，每名干员只录入一次，多盟约写在 `covenants` 数组中。头像在 `public/avatars/`。赛季更新后可运行 `pnpm import:operators` 重新导入。地图在 `src/data/maps.ts`，只导入终极模拟和规程等级 20 会出现的战场，由 `pnpm import:maps` 生成到 `src/data/maps.generated.ts`，只保留干员部署侧。同一战场的三个场地只换环境，部署格相同，因此每张战场只保留一张。干员面板、技能、模组、装备和首领由 `pnpm import:combat` 生成。装备时销毁的经济类装备不会进入伤害模拟。装备、首领、盟约和模组图标在 `public/icons/`，由 `pnpm import:icons` 下载。
