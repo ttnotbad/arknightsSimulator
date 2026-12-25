@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --color-ink: #0c0d10;
+  --color-panel: #16181f;
+  --color-panel-2: #1d2029;
+  --color-line: #2c3140;
+  --color-gold: #d7b56d;
+  --color-gold-2: #f0d9a0;
+  --color-muted: #9aa3b5;
+  --color-ok: #7dcea0;
+  --color-warn: #e0a15a;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+@media (min-width: 1024px) {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(215, 181, 109, 0.08), transparent 50%),
+    var(--color-ink);
+  color: #e8e6df;
+  font-family: var(--font-sans);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3d4558 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #3d4558;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #5a647a;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.game-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  object-fit: contain;
+  background: #0c0d10;
+  border: 1px solid #2c3140;
+  border-radius: 6px;
+}
+
+.game-icon-round {
+  object-fit: cover;
+  border-radius: 999px;
+}
+
+.ant-select-item-option-content,
+.ant-select-selection-item {
+  overflow: hidden;
+}
